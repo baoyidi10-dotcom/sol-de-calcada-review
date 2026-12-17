@@ -334,14 +334,14 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
 @media(prefers-reduced-motion:reduce){.winter-package{transition:none}}
 
 .sleeve-card{touch-action:manipulation}
-.sleeve-card:active img{filter:brightness(.91) saturate(1.08)}
-.winter-package:active{box-shadow:2px 2px 0 #8b736344}
+.sleeve-card:is(:active,[data-pressed]) img{filter:brightness(.91) saturate(1.08)}
+.winter-package:is(:active,[data-pressed]){box-shadow:2px 2px 0 #8b736344}
 @media(prefers-reduced-motion:no-preference){
-  html:not(.motion-paused) .sleeve-card:not(.winter-package):active img{
+  html:not(.motion-paused) .sleeve-card:not(.winter-package):is(:active,[data-pressed]) img{
     transform:translateY(3px) scale(.96);
     transition-duration:90ms;
   }
-  html:not(.motion-paused) .winter-package:active{
+  html:not(.motion-paused) .winter-package:is(:active,[data-pressed]){
     transform:translateY(3px) scale(.97);
     transition-duration:90ms;
   }
@@ -704,6 +704,15 @@ packageButtons.forEach(button => button.addEventListener('click', () => {
   document.querySelector('#sleeves-title').textContent = season === 'winter' ? 'Winter to take home' : 'Summer to take home';
   document.querySelector('.sleeves figcaption').textContent = season === 'winter' ? 'Individual packaging · Winter on the Sidewalk' : 'Individual packaging · Summer in the Street';
 }));
+
+for (const card of document.querySelectorAll('.sleeve-card')) {
+  card.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') card.setAttribute('data-pressed', '');
+  });
+  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+    card.addEventListener(event, () => card.removeAttribute('data-pressed'));
+  }
+}
 
 setSeason('summer'); showCount();
 </script></body></html>
