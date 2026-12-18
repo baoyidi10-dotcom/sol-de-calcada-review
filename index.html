@@ -1,14 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f1e4">
 <title>Sol de Calçada | Lenços de rua</title>
 <meta name="description" content="Explore as coleções de lenços Sol de Calçada e escolha seu jeito de usar.">
-<style>@font-face{font-family:Poente;src:url("assets/56ac3be03ac3ba283196b3e7.ttf")}
-@font-face{font-family:Display;src:url('assets/a737b146fe0d77ffe8a86e3c.ttf')}@font-face{font-family:Work;src:url('assets/e67985a843df0d3cdee51a3d.ttf')}
+<style>@font-face{font-family:Poente;src:url("assets/56ac3be03ac3ba283196b3e7.bin")}
+@font-face{font-family:Display;src:url('assets/a737b146fe0d77ffe8a86e3c.bin')}@font-face{font-family:Work;src:url('assets/e67985a843df0d3cdee51a3d.bin')}
 :root{--paper:#f8f1e4;--ink:#171915;--blue:#213ba6;--yellow:#ffbf1f;--line:#24241e}*{box-sizing:border-box}
 html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Work,Arial,sans-serif}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Display,Arial,sans-serif}a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b7312c;outline-offset:4px}[hidden]{display:none!important}img{display:block;max-width:100%}.frame{width:min(1510px,100%);margin:auto}.trial{background:var(--ink);color:white;text-align:center;padding:7px 12px;font-size:12px;letter-spacing:.04em}.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:83px;padding:13px clamp(19px,4vw,66px);gap:25px;border-bottom:1px solid var(--line)}.logo img{width:105px;height:auto}.navlinks{display:flex;gap:36px;font-size:14px;align-items:center}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline}.bag-button{justify-self:end;background:transparent;border:1px solid var(--ink);padding:8px 15px;font-size:14px;white-space:nowrap}.bag-button:hover,.tabs button:hover{background:#f0e4c9}
 .hero{display:grid;grid-template-columns:46% 54%;min-height:min(640px,67vw);border-bottom:1px solid var(--line)}.hero-copy{background:var(--yellow);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:44px clamp(22px,5vw,82px)}.hero h1{font-size:clamp(60px,9.7vw,153px);line-height:.77;letter-spacing:-.09em;margin:6px 0 25px}.hero p{max-width:29ch;font-size:clamp(15px,1.6vw,22px);line-height:1.27;margin-bottom:26px}.hero figure{position:relative;min-height:100%;overflow:hidden;background:#b98052;isolation:isolate}.hero img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 29%}.hero figcaption{position:absolute;bottom:17px;right:21px;background:var(--paper);padding:6px 10px;font-size:12px}.cta{background:var(--ink);color:white;border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:13px 18px;text-decoration:none;font-size:14px}.cta:hover{background:var(--blue);border-color:var(--blue)}.cta.secondary{background:transparent;color:var(--ink)}
@@ -125,6 +124,7 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
 
 :root{
   --looks-bg:#772b3c;
+  --style-entry-bg:#54212d;
   --kits-bg:#ffe8ca;
   --story-bg:#eab4a0;
   --music-bg:#1b4038;
@@ -161,6 +161,7 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
   }
 }
 .wave-looks{--wave-from:var(--paper);--wave-to:var(--looks-bg);--wave-edge:#e8aa67}
+.wave-style-entry{--wave-from:var(--paper);--wave-to:var(--style-entry-bg);--wave-edge:#e9ab6e;height:clamp(28px,4.5vw,66px)}
 .wave-kits{--wave-from:var(--looks-bg);--wave-to:var(--kits-bg);--wave-edge:#d68575}
 .wave-story{--wave-from:var(--kits-bg);--wave-to:var(--story-bg);height:clamp(25px,4vw,60px)}
 .wave-music{--wave-from:var(--story-bg);--wave-to:var(--music-bg);--wave-edge:#e3ad68}
@@ -347,6 +348,195 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
   }
 }
 
+.style-entry{
+  display:grid;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  gap:clamp(14px,3vw,48px);
+  align-items:center;
+  padding:clamp(22px,5vw,74px);
+  background:var(--style-entry-bg);
+  color:#fff0d9;
+  border-bottom:1px solid #8e5963;
+}
+.style-entry-copy{
+  display:grid;
+  align-content:center;
+  justify-items:start;
+  gap:clamp(12px,2.1vw,25px);
+}
+.style-entry-copy::before{
+  content:"";
+  width:62px;
+  height:3px;
+  background:#e9ab6e;
+}
+.style-entry .style-entry-copy h2{
+  max-width:12ch;
+  font-size:clamp(42px,6.1vw,95px);
+  line-height:.92;
+}
+.style-entry p{font-size:clamp(14px,1.25vw,18px);max-width:32ch}
+.style-entry .cta{
+  display:inline-flex;
+  gap:17px;
+  border-color:#ffdda2;
+  background:#ffdda2;
+  color:#45212a;
+}
+.style-entry .cta:hover,.style-entry .cta:focus-visible{background:#fff3d7;border-color:#fff3d7}
+.style-entry-portraits{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(7px,1.5vw,24px);
+  align-items:start;
+  padding-bottom:clamp(9px,2vw,28px);
+}
+.style-entry-portrait{
+  position:relative;
+  border:1px solid #efc78c70;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#ac8872;
+}
+.style-entry-portrait:last-child{transform:translateY(clamp(9px,2vw,28px))}
+.style-entry-portrait img{
+  position:absolute;
+  top:-100%;
+  left:0;
+  width:200%;
+  height:200%;
+  max-width:none;
+  object-fit:fill;
+}
+.style-entry-portrait:last-child img{left:-100%}
+.style-product-link{
+  display:block;
+  margin-top:12px;
+  padding:8px 0;
+  border:0;
+  background:none;
+  color:inherit;
+  text-decoration:underline;
+  font:inherit;
+  cursor:pointer;
+}
+.look-room{
+  width:min(960px,calc(100% - 36px));
+  max-height:calc(100dvh - 36px);
+  padding:0;
+  border:0;
+  color:#45252a;
+  background:#f8efe1;
+  box-shadow:0 20px 65px #21131044;
+}
+.look-room::backdrop{background:#261715b8}
+body:has(.look-room[open]){overflow:hidden}
+.look-header{
+  position:sticky;
+  top:0;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px clamp(15px,3vw,28px);
+  border-bottom:1px solid #7c554641;
+  background:#f8efe1;
+}
+.look-header h2{margin:0;font:clamp(26px,4vw,37px)/1.03 Poente,Georgia,serif}
+.look-close{
+  min-width:44px;
+  min-height:44px;
+  border:1px solid #7c554660;
+  border-radius:50%;
+  background:transparent;
+  color:inherit;
+  font:24px/1 Work,sans-serif;
+}
+.look-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.look-media{min-width:0;background:#e9decd}
+.look-viewport{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:min(100%,calc((100dvh - 150px)*var(--look-aspect,.667)));
+  aspect-ratio:var(--look-aspect,.667);
+  margin-inline:auto;
+  background:#dfd2c1;
+}
+.look-viewport img{
+  position:absolute;
+  top:0;
+  left:0;
+  width:200%;
+  height:200%;
+  max-width:none;
+  max-height:none;
+  object-fit:fill;
+  pointer-events:none;
+}
+.look-image-message:not([hidden]){
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  text-align:center;
+  font-size:14px;
+}
+.look-views{
+  display:flex;
+  justify-content:center;
+  gap:4px;
+  padding:7px 8px;
+  border-top:1px solid #7c554641;
+}
+.look-views button,.look-options button,.look-colors button,.look-scarves button{
+  min-height:44px;
+  border:1px solid #7c554660;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+}
+.look-views button,.look-options button,.look-colors button{padding:6px 12px;border-radius:24px}
+.look-room button[aria-pressed="true"]{border-color:#662b3a;background:#662b3a;color:#fff6ea}
+.look-controls{display:grid;align-content:center;gap:12px;padding:clamp(18px,3.5vw,39px)}
+.look-season{font-size:12px;letter-spacing:.075em;text-transform:uppercase}
+.look-controls h3{font:clamp(39px,6vw,66px)/.95 Poente,Georgia,serif;letter-spacing:-.035em}
+.look-controls p{font-size:14px;line-height:1.45}
+.look-options,.look-colors,.look-scarves{display:flex;flex-wrap:wrap;gap:6px}
+.look-controls fieldset{padding:0;margin:3px 0 0;border:0;min-width:0}
+.look-controls legend{margin-bottom:6px;font-size:13px;font-weight:600}
+.look-colors button{display:inline-flex;align-items:center;gap:7px}
+.look-colors button::before{
+  content:"";
+  width:13px;
+  height:13px;
+  background:var(--sample-color);
+  border:1px solid #72534470;
+  border-radius:50%;
+}
+.look-scarves button{display:flex;align-items:center;gap:7px;padding:3px 9px 3px 4px;border-radius:6px}
+.look-scarves img{width:32px;height:32px;object-fit:cover;border-radius:3px;background:#e2d6c4}
+.look-note{border-top:1px solid #7c554641;padding-top:10px}
+.look-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:680px){
+  .style-entry{grid-template-columns:1fr;gap:20px}
+  .style-entry .style-entry-copy h2{max-width:none}
+  .look-room{width:calc(100% - 14px);max-width:none;max-height:calc(100dvh - 14px)}
+  .look-layout{grid-template-columns:1fr}
+  .look-media{display:grid;justify-items:center}
+  .look-viewport{width:min(100%,calc(clamp(210px,40dvh,400px)*var(--look-aspect,.667)))}
+  .look-views{width:100%}
+  .look-controls{gap:8px}
+  .look-controls h3{font-size:38px}
+}
+@media(max-height:620px) and (min-width:681px){
+  .look-viewport{width:100%}
+}
+
 </style>
 </head>
 <body><div class="trial">Prévia da loja · seleção de demonstração</div>
@@ -371,6 +561,51 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
 <div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-choices" data-hero-season="summer" role="group" aria-label="Lenços da campanha"><button type="button" data-hero="quadra" aria-pressed="true">Sol de Quadra</button><button type="button" data-hero="caju" aria-pressed="false">Caju de Feira</button><button type="button" data-hero="frevo" aria-pressed="false">Frevo no Pé</button><button type="button" data-hero="jade" aria-pressed="false">Costa de Jade</button></div><div class="hero-choices" data-hero-season="winter" role="group" aria-label="Lenços da campanha" hidden><button type="button" data-hero="garoa" aria-pressed="false">Garoa</button><button type="button" data-hero="vitrine" aria-pressed="false">Vitrine</button><button type="button" data-hero="neblina" aria-pressed="false">Neblina</button><button type="button" data-hero="serra" aria-pressed="false">Serra Verde</button></div></div><figure class="hero-frame"><img id="hero-photo" src="assets/b0ea53b69878f7451fe29b7e.jpg" alt="Mulher com lenço Sol de Quadra no pescoço ouve alguém à mesa de uma padaria"><figcaption id="hero-caption" aria-live="polite">Sol de Quadra · São Paulo</figcaption></figure></section>
 <div class="route-strip" aria-label="Locais da coleção"><div class="route-track"><span>Fortaleza</span><span>Olinda</span><span>São Paulo</span><span>Litoral brasileiro</span><span aria-hidden="true">Fortaleza</span><span aria-hidden="true">Olinda</span><span aria-hidden="true">São Paulo</span><span aria-hidden="true">Litoral brasileiro</span></div></div>
 <section class="section" id="colecoes"><div class="sectionhead"><h2>Escolha sua estampa</h2><div class="tabs" role="group" aria-label="Coleção"><button type="button" data-season="summer" aria-pressed="true">Verão na Rua</button><button type="button" data-season="winter" aria-pressed="false">Inverno na Calçada</button></div></div><div id="catalog" class="grid"></div></section>
+<div class="section-wave wave-style-entry" aria-hidden="true"></div>
+<section class="section style-entry" aria-labelledby="style-entry-title">
+  <div class="style-entry-copy">
+    <h2 id="style-entry-title">Provador de lenços</h2>
+    <p>Escolha um look. Troque a cor da roupa e veja como cada lenço fica.</p>
+    <button class="cta" type="button" data-open-studio>Abrir provador <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="style-entry-portraits" aria-hidden="true">
+    <div class="style-entry-portrait"><img src="Provador/dress-ecru.webp" loading="lazy" alt=""></div>
+    <div class="style-entry-portrait"><img src="Provador/coat-camel.webp" loading="lazy" alt=""></div>
+  </div>
+</section>
+<dialog class="look-room" id="look-room" aria-labelledby="look-title">
+  <header class="look-header">
+    <div><h2 id="look-title">Provador de lenços</h2></div>
+    <form method="dialog"><button class="look-close" type="submit" aria-label="Fechar">×</button></form>
+  </header>
+  <div class="look-layout">
+    <div class="look-media">
+      <div class="look-viewport" id="look-viewport">
+        <img id="look-photo" alt="" draggable="false">
+        <p class="look-image-message" id="look-image-message" hidden></p>
+      </div>
+      <div class="look-views" role="group" aria-label="Enquadramento">
+        <button type="button" data-look-view="0" aria-pressed="true">Look inteiro</button>
+        <button type="button" data-look-view="1" aria-pressed="false">Detalhe</button>
+      </div>
+    </div>
+    <div class="look-controls">
+      <p class="look-season" id="look-season"></p>
+      <h3 id="look-name"></h3>
+      <p id="look-description"></p>
+      <div class="look-options" role="group" aria-label="Looks">
+        <button type="button" data-look="jeans">Jeans e camisa</button>
+        <button type="button" data-look="dress">Vestido longo</button>
+        <button type="button" data-look="skirt">Minissaia e regata</button>
+        <button type="button" data-look="coat">Casaco de lã</button>
+      </div>
+      <fieldset><legend id="look-color-label"></legend><div class="look-colors" id="look-colors"></div></fieldset>
+      <fieldset><legend>Lenço</legend><div class="look-scarves" id="look-scarves"></div></fieldset>
+      <p class="look-note" id="look-fit"></p>
+      <p id="look-status" class="look-sr" role="status"></p>
+    </div>
+  </div>
+</dialog>
 <section class="scarf-tour section" aria-labelledby="tour-title"><div class="sectionhead"><h2 id="tour-title">Lenços em destaque</h2></div><div class="tour-controls"><button id="scarf-prev" type="button" aria-label="Lenço anterior" aria-controls="scarf-rail">←</button><span id="scarf-progress" aria-live="polite">1 / 8</span><button id="scarf-next" type="button" aria-label="Próximo lenço" aria-controls="scarf-rail">→</button></div><div id="scarf-rail" class="scarf-rail" tabindex="0" aria-label="Carrossel com todos os lenços"></div></section>
 <div class="section-wave wave-looks" aria-hidden="true"></div>
 <section class="section looks" id="jeitos"><div class="sectionhead"><h2>Três jeitos de usar</h2><p>Um quadrado Sol de Quadra, do pescoço à alça da bolsa.</p></div><div class="grid"><figure><img src="assets/d8921b444d7ed2ca0bc302f9.jpg" alt="Lenço Sol de Quadra com nó no pescoço" loading="lazy"><figcaption>No pescoço</figcaption></figure><figure><img src="assets/0ac197cee02e867f7cdb198a.jpg" alt="Lenço Sol de Quadra dobrado sobre o cabelo" loading="lazy"><figcaption>No cabelo</figcaption></figure><figure><img src="assets/2d78f0eb69fe2652c5f21bf4.jpg" alt="Lenço Sol de Quadra na alça de uma bolsa de lona" loading="lazy"><figcaption>Na bolsa</figcaption></figure></div></section>
@@ -453,7 +688,7 @@ function details(item) {
   const options = item.size || item.members ? '<p><strong>' + style + '</strong></p>' :
     '<label for="format">Formato</label><select id="format">' + Object.entries(formats).map(([id, label]) => '<option value="' + id + '">' + label + '</option>').join('') + '</select>';
   const display = item.members ? '<div class="selection">' + kitPictures(item) + '</div>' : '<img alt="Detalhe de ' + item.name + '" src="' + (item.worn || item.image) + '">';
-  showDialog(item.name, '<article class="product">' + display + '<div class="product-copy"><h2>' + item.name + '</h2><p>' + item.desc + '</p>' + options + '<p class="quiet" style="margin-top:12px">' + (item.material || 'Material em teste') + ' · ' + money + '</p><button data-add="' + item.id + '" class="cta">Adicionar à seleção</button></div></article>');
+  showDialog(item.name, '<article class="product">' + display + '<div class="product-copy"><h2>' + item.name + '</h2><p>' + item.desc + '</p>' + options + '<p class="quiet" style="margin-top:12px">' + (item.material || 'Material em teste') + ' · ' + money + '</p><button data-add="' + item.id + '" class="cta">Adicionar à seleção</button>' + (!item.members ? '<button type="button" class="style-product-link" data-style-scarf="' + item.id + '">Abrir provador</button>' : '') + '</div></article>');
 }
 function showBag() {
   const lines = [...selection].map(([key,qty]) => {
@@ -712,6 +947,209 @@ for (const card of document.querySelectorAll('.sleeve-card')) {
   for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
     card.addEventListener(event, () => card.removeAttribute('data-pressed'));
   }
+}
+
+const lookRoom = document.querySelector('#look-room');
+if (lookRoom) {
+  const copy = document.documentElement.lang.startsWith('en') ? {
+    summer:'Summer', winter:'Winter', shirt:'Shirt color', dress:'Dress color', coat:'Coat color', skirtColor:'Skirt color',
+    ivory:'Ivory', blue:'Sky blue', ecru:'Ecru', terracotta:'Terracotta', camel:'Camel', charcoal:'Charcoal',
+    rose:'Dusty rose', sage:'Sage', teal:'Deep teal', black:'Black', navy:'Navy', olive:'Olive', cream:'Cream', indigo:'Indigo', rust:'Paprika',
+    skirtTitle:'Mini skirt & tank', skirt:'An A-line mini skirt with a fitted white ribbed tank.',
+    jeansTitle:'Jeans & shirt', dressTitle:'Long dress', coatTitle:'Wool coat',
+    jeans:'Straight-leg denim with an open-collar cotton shirt.',
+    longDress:'An ankle-length linen dress with a square neckline.',
+    winterCoat:'An open wool coat over an ivory ribbed turtleneck and tailored trousers.',
+    knot:'Tied at the neck with a small side knot.',
+    longDrape:'Draped inside the open coat, with the lilac edge visible.',
+    shoulders:'Laid over the shoulders, with the fringe free to fall.',
+    triangle:'A compact triangle tucked between the lapels, with the amber fold visible.',
+    loop:'Looped loosely over the coat, with the short fringe visible.',
+    full:'Full outfit', detail:'Scarf detail', loading:'Loading look…', unavailable:'This view could not load. Try another color or scarf.'
+  } : {
+    summer:'Verão', winter:'Inverno', shirt:'Cor da camisa', dress:'Cor do vestido', coat:'Cor do casaco', skirtColor:'Cor da saia',
+    ivory:'Marfim', blue:'Azul-claro', ecru:'Cru', terracotta:'Terracota', camel:'Caramelo', charcoal:'Chumbo',
+    rose:'Rosa antigo', sage:'Verde-sálvia', teal:'Azul-petróleo', black:'Preto', navy:'Marinho', olive:'Verde-oliva', cream:'Creme', indigo:'Índigo', rust:'Páprica',
+    skirtTitle:'Minissaia e regata', skirt:'Minissaia em A com regata branca canelada.',
+    jeansTitle:'Jeans e camisa', dressTitle:'Vestido longo', coatTitle:'Casaco de lã',
+    jeans:'Jeans reto com camisa de algodão e gola aberta.',
+    longDress:'Vestido de linho até o tornozelo, com decote quadrado.',
+    winterCoat:'Casaco de lã aberto sobre gola alta marfim e calça de alfaiataria.',
+    knot:'Amarrado no pescoço com um nó lateral pequeno.',
+    longDrape:'Solto por dentro do casaco aberto, com a borda lilás à mostra.',
+    shoulders:'Sobre os ombros, com as franjas soltas.',
+    triangle:'Triângulo ajustado entre as lapelas, com a dobra âmbar à mostra.',
+    loop:'Uma volta solta sobre o casaco, com as franjas curtas à mostra.',
+    full:'Look inteiro', detail:'Detalhe do lenço', loading:'Carregando look…', unavailable:'Não foi possível carregar esta vista. Experimente outra cor ou outro lenço.'
+  };
+  const summerScarves = ['quadra','caju','jade','frevo'].map(id => [id,copy.knot]);
+  const dressScarves = ['jade','frevo','quadra','caju'].map(id => [id,copy.knot]);
+  const looks = {
+    jeans:{title:copy.jeansTitle, description:copy.jeans, season:copy.summer, colorLabel:copy.shirt,
+      colors:[['ivory','#f0eadc'],['blue','#b1c9dd'],['rose','#bb7980'],['sage','#a0ac8c']],
+      scarves:summerScarves},
+    dress:{title:copy.dressTitle, description:copy.longDress, season:copy.summer, colorLabel:copy.dress,
+      colors:[['ecru','#e0d5bc'],['terracotta','#a6533d'],['teal','#185457'],['black','#302628']],
+      scarves:dressScarves},
+    skirt:{title:copy.skirtTitle, description:copy.skirt, season:copy.summer, colorLabel:copy.skirtColor,
+      colors:[['cream','#e0d5bc'],['olive','#636644'],['indigo','#33465e'],['rust','#a44930']],
+      scarves:summerScarves},
+    coat:{title:copy.coatTitle, description:copy.winterCoat, season:copy.winter, colorLabel:copy.coat,
+      colors:[['camel','#ad815c'],['charcoal','#4b4847'],['navy','#303e59'],['olive','#525137']],
+      scarves:[['serra',copy.longDrape],['neblina',copy.shoulders],['garoa',copy.triangle],['vitrine',copy.loop]]}
+  };
+
+  function sheetFor(outfit, color, scarfIndex) {
+    if (outfit === 'jeans') return {suffix:'-neck', columns:4, column:scarfIndex};
+    if (outfit === 'dress') {
+      if (color === 'ecru' || color === 'terracotta') {
+        return {suffix:scarfIndex < 2 ? '' : '-quadra-caju', columns:2, column:scarfIndex % 2};
+      }
+      return {suffix:'-all', columns:4, column:(scarfIndex + 2) % 4};
+    }
+    if (outfit === 'coat' && (color === 'camel' || color === 'charcoal')) {
+      return {suffix:scarfIndex < 2 ? '' : '-garoa-vitrine', columns:2, column:scarfIndex % 2};
+    }
+    return {suffix:'-all', columns:4, column:scarfIndex};
+  }
+  const photo = lookRoom.querySelector('#look-photo');
+  const viewport = lookRoom.querySelector('#look-viewport');
+  const imageMessage = lookRoom.querySelector('#look-image-message');
+  const colorGroup = lookRoom.querySelector('#look-colors');
+  const scarfGroup = lookRoom.querySelector('#look-scarves');
+  const viewButtons = [...lookRoom.querySelectorAll('[data-look-view]')];
+  const lookButtons = [...lookRoom.querySelectorAll('[data-look]')];
+  const status = lookRoom.querySelector('#look-status');
+  const picks = Object.fromEntries(Object.keys(looks).map(id => [id,{color:0,scarf:0}]));
+  let lookId = 'jeans';
+  let view = 0;
+
+
+  function setImageFrame() {
+    if (!photo.naturalHeight) return;
+    const width = Number(viewport.dataset.frameWidth);
+    const height = Number(viewport.dataset.frameHeight);
+    const aspectRatio = (photo.naturalWidth * width) / (photo.naturalHeight * height);
+    viewport.style.setProperty('--look-aspect',String(aspectRatio));
+  }
+
+  // The blue-shirt sheet has a taller full-outfit row.
+  const horizontalSeams = {'jeans-blue-neck':.533};
+
+  function renderPhoto() {
+    const look = looks[lookId];
+    const pick = picks[lookId];
+    const [id,fit] = look.scarves[pick.scarf];
+    const scarf = products[id];
+    const color = look.colors[pick.color][0];
+    // The skirt is outside the detail crop, so all colors share the same portrait.
+    const photoColor = lookId === 'skirt' && view ? 'indigo' : color;
+    const caption = [view ? copy.detail : copy.full, look.title, copy[color], scarf.name].join(' · ');
+    photo.alt = caption;
+    const sheet = sheetFor(lookId,photoColor,pick.scarf);
+    viewport.dataset.column = String(sheet.column);
+    viewport.dataset.row = String(view);
+    const stem = lookId + '-' + photoColor + sheet.suffix;
+    const split = horizontalSeams[stem] || .5;
+    const height = view ? 1 - split : split;
+    viewport.dataset.frameWidth = String(1 / sheet.columns);
+    viewport.dataset.frameHeight = String(height);
+    photo.style.width = sheet.columns * 100 + '%';
+    photo.style.left = -sheet.column * 100 + '%';
+    photo.style.height = 100 / height + '%';
+    photo.style.top = view ? (-100 * split / height) + '%' : '0';
+    const file = 'Provador/' + stem + '.webp';
+    if (photo.getAttribute('src') !== file) {
+      photo.hidden = true;
+      imageMessage.textContent = copy.loading;
+      imageMessage.hidden = false;
+      photo.src = file;
+    } else if (photo.naturalWidth) {
+      setImageFrame();
+    }
+    viewButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.lookView) === view)));
+    lookRoom.querySelector('#look-fit').textContent = fit;
+    status.textContent = caption;
+  }
+
+  function updateOptionButtons() {
+    const pick = picks[lookId];
+    [...colorGroup.children].forEach((button,index) => button.setAttribute('aria-pressed',String(index === pick.color)));
+    [...scarfGroup.children].forEach((button,index) => button.setAttribute('aria-pressed',String(index === pick.scarf)));
+  }
+
+  function renderLook() {
+    const look = looks[lookId];
+    const pick = picks[lookId];
+    lookRoom.querySelector('#look-season').textContent = look.season;
+    lookRoom.querySelector('#look-name').textContent = look.title;
+    lookRoom.querySelector('#look-description').textContent = look.description;
+    lookRoom.querySelector('#look-color-label').textContent = look.colorLabel;
+    lookButtons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.look === lookId)));
+    colorGroup.replaceChildren(...look.colors.map(([key,color],index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = copy[key];
+      button.style.setProperty('--sample-color',color);
+      button.addEventListener('click', () => {
+        pick.color = index;
+        updateOptionButtons();
+        renderPhoto();
+      });
+      return button;
+    }));
+    scarfGroup.replaceChildren(...look.scarves.map(([id],index) => {
+      const scarf = products[id];
+      const button = document.createElement('button');
+      button.type = 'button';
+      const thumbnail = new Image();
+      thumbnail.alt = '';
+      thumbnail.src = scarf.tourImage || scarf.image;
+      button.append(thumbnail, scarf.name);
+      button.addEventListener('click', () => {
+        pick.scarf = index;
+        updateOptionButtons();
+        renderPhoto();
+      });
+      return button;
+    }));
+    updateOptionButtons();
+    renderPhoto();
+  }
+
+  photo.addEventListener('load', () => {
+    setImageFrame();
+    imageMessage.hidden = true;
+    photo.hidden = false;
+  });
+  photo.addEventListener('error', () => {
+    imageMessage.textContent = copy.unavailable;
+    status.textContent = copy.unavailable;
+  });
+  lookButtons.forEach(button => button.addEventListener('click', () => {
+    const scarfId = looks[lookId].scarves[picks[lookId].scarf][0];
+    lookId = button.dataset.look;
+    const scarfIndex = looks[lookId].scarves.findIndex(([id]) => id === scarfId);
+    if (scarfIndex >= 0) picks[lookId].scarf = scarfIndex;
+    renderLook();
+  }));
+  viewButtons.forEach(button => button.addEventListener('click', () => {
+    view = Number(button.dataset.lookView);
+    renderPhoto();
+  }));
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-open-studio], [data-style-scarf]');
+    if (!trigger) return;
+    const id = trigger.dataset.styleScarf;
+    const matching = Object.entries(looks).find(([,look]) => look.scarves.some(([scarf]) => scarf === id));
+    if (matching) {
+      lookId = matching[0];
+      picks[lookId].scarf = matching[1].scarves.findIndex(([scarf]) => scarf === id);
+    }
+    view = 0;
+    renderLook();
+    lookRoom.showModal();
+  });
 }
 
 setSeason('summer'); showCount();
