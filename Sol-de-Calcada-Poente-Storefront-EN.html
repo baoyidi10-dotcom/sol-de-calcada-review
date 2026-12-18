@@ -99,7 +99,7 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
 .scarf-tour{padding:24px clamp(18px,4vw,66px) 42px}.tour-controls{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-bottom:12px}.tour-controls button{border:1px solid var(--ink);background:var(--paper);padding:6px 14px}.tour-controls button:disabled{opacity:.4;cursor:default}.scarf-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--blue) #efd9bf}.scarf-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;background:var(--slide-base);border-top:6px solid var(--slide-accent)}.scarf-image{display:grid;align-items:center;background:color-mix(in srgb,var(--slide-accent) 22%,var(--slide-base))}
 .scarf-image img{width:100%;height:clamp(260px,40vw,570px);object-fit:contain}.scarf-copy{display:flex;flex-direction:column;justify-content:center;align-items:start;min-width:0;gap:13px;padding:clamp(22px,4vw,60px)}
 .scarf-place{align-self:stretch;border-bottom:1px solid color-mix(in srgb,var(--slide-accent) 60%,var(--ink));padding-bottom:9px;font-size:clamp(13px,1.25vw,16px)}
-.scarf-slide h3{font:clamp(37px,6vw,90px)/1 Poente,Georgia,serif;letter-spacing:-.04em}.scarf-slide p{max-width:31ch}.bundle-form label{display:block;margin:10px 0 3px}.bundle-form select{display:block;width:100%;padding:8px;background:#fff;border:1px solid var(--line);margin-bottom:8px}.bundle-form .kit-pics{max-width:440px;margin-top:15px}
+.scarf-slide h3{font:clamp(37px,6vw,90px)/1 Poente,Georgia,serif;letter-spacing:-.04em}.scarf-slide p{max-width:31ch}
 @media(max-width:640px){.scarf-slide{grid-template-columns:1fr}.scarf-slide img{height:260px}.scarf-copy{padding:20px}}
 
 .sleeves{margin-top:32px;padding:clamp(14px,2vw,27px);background:#f7e8d9}
@@ -323,13 +323,52 @@ dialog{padding:0;background:var(--paper);color:var(--ink);border:1px solid var(-
 }
 
 .sleeves-head{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
-.winter-package{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--package);border-top:5px solid #652332;padding:12px;box-shadow:5px 6px 0 #8b736344;color:#652332;transition:transform .22s}
+.sleeve-card{
+  aspect-ratio: 565 / 801;
+  min-width:0;
+}
+.sleeve-card:not(.winter-package) img{width:100%;height:100%;object-fit:contain}
+.winter-package{
+  position:relative;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  gap:clamp(3px,.45vw,8px);
+  text-align:left;
+  overflow:hidden;
+  padding:clamp(7px,1vw,17px);
+  background:var(--package);
+  border-top:5px solid #652332;
+  box-shadow:3px 4px 0 #8b736344;
+  color:#652332;
+  transition:transform .22s;
+}
 .winter-package:hover{transform:translateY(-5px)}
-.winter-package img{height:clamp(120px,20vw,250px);width:100%;object-fit:contain;border-radius:50%;background:#f8eddb55;margin:10px 0}
+.winter-package img{
+  align-self:center;
+  justify-self:center;
+  width:75%;
+  height:100%;
+  max-height:clamp(78px,13vw,195px);
+  object-fit:contain;
+  border-radius:50%;
+  background:#f8eddb55;
+}
 .winter-package-brand{font:clamp(12px,1.4vw,20px) Poente,serif}
-.winter-package-season,.winter-package-label{font-size:9px;font-weight:bold}
-.winter-package-name{font:clamp(20px,2.5vw,36px) Poente,serif;border-bottom:1px solid;padding-bottom:5px}
-.winter-package-label{padding-top:4px;align-self:end}
+.winter-package-season,.winter-package-label{font-size:clamp(7px,.8vw,11px);font-weight:bold}
+.winter-package-name{
+  font:clamp(18px,2.5vw,36px)/1 Poente,serif;
+  border-bottom:1px solid;
+  padding-bottom:4px;
+  overflow-wrap:anywhere;
+}
+.winter-package-label{justify-self:end}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.motion-paused) :is(#catalog .card,.sleeve-grid:not([hidden])){
+    animation:collection-appear .22s ease-out both;
+  }
+}
+@keyframes collection-appear{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
 .language-link{font-size:12px;font-weight:bold;text-decoration:none;border:1px solid var(--ink);border-radius:50%;padding:6px}
 @media(max-width:390px){.nav-actions{gap:2px}.language-link{padding:4px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.winter-package{transition:none}}
@@ -537,6 +576,45 @@ body:has(.look-room[open]){overflow:hidden}
   .look-viewport{width:100%}
 }
 
+#dialog:has(.bundle-form){
+  width:min(1040px,calc(100% - 24px));
+  max-width:none;
+  max-height:calc(100dvh - 24px);
+  border:1px solid #75405028;
+  border-radius:24px;
+  background:#fcf0db;
+  box-shadow:0 22px 75px #24161058;
+}
+#dialog:has(.bundle-form) .dialog-head{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:#fcf0db;
+  border-bottom:1px solid #75405030;
+  padding:12px clamp(14px,3vw,30px);
+}
+#dialog:has(.bundle-form) #dialog-title{font:clamp(28px,3.6vw,42px)/1 Poente,serif}
+#dialog:has(.bundle-form) .close{width:44px;height:44px;border:1px solid #75405055;border-radius:50%}
+.bundle-form{padding:14px clamp(12px,3vw,28px) 0}
+.bundle-form>p{font-size:14px;margin-bottom:16px}
+.bundle-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}
+.bundle-slot{min-width:0;background:#fffbf1;border:1px solid #7d45562b;border-radius:16px;padding:14px}
+.bundle-slot fieldset{border:0;padding:0;margin:0;min-width:0}
+.bundle-slot fieldset+fieldset{margin-top:14px}
+.bundle-slot legend{padding:0;margin:0 0 7px;font-weight:600;font-size:13px}
+.bundle-prints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bundle-sizes{display:flex;flex-wrap:wrap;gap:6px}
+.bundle-print,.bundle-size{position:relative;display:flex;flex-direction:column;border:1px solid #82425230;cursor:pointer;min-width:0}
+.bundle-print{border-radius:9px;overflow:hidden}
+.bundle-print img{width:100%;height:clamp(39px,6vw,70px);object-fit:cover}
+.bundle-print span{padding:5px 6px;font-size:11px;line-height:1.25}
+.bundle-size{border-radius:24px;justify-content:center;padding:7px 10px;min-height:40px;font-size:11px}
+.bundle-form input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bundle-form label:has(input:checked){border-color:#652332;background:#652332;color:#fff5e2}
+.bundle-form label:has(input:focus-visible){outline:2px solid #652332;outline-offset:2px}
+.bundle-footer{position:sticky;bottom:0;display:flex;justify-content:flex-end;background:#fcf0db;padding:12px 0;border-top:1px solid #75405024;margin-top:14px}
+.bundle-footer .cta{border-radius:24px}
+
 </style>
 </head>
 <body><div class="trial">Store preview · demonstration selection</div>
@@ -549,7 +627,7 @@ body:has(.look-room[open]){overflow:hidden}
       <a href="#trilha">Open full player</a>
       <p id="nav-music-status" role="status" hidden></p>
     </div>
-  </details><a class="language-link" href="Sol-de-Calcada-Poente-Storefront.html" lang="pt-BR" hreflang="pt-BR">PT</a><button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button><button id="bag" class="bag-button">Selection <span id="count" aria-live="polite">0</span></button></div></header>
+  </details><a class="language-link" href="./" lang="pt-BR" hreflang="pt-BR">PT</a><button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button><button id="bag" class="bag-button">Selection <span id="count" aria-live="polite">0</span></button></div></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="tabs hero-season" role="group" aria-label="Featured season">
       <button type="button" data-season="summer" aria-pressed="true">Summer</button>
@@ -558,7 +636,7 @@ body:has(.look-room[open]){overflow:hidden}
     <h1><span id="hero-title-first">Summer</span><br><span id="hero-title-second">in the Street</span></h1>
     <p id="hero-description">From the market to the court. Four prints, countless ways to wear them.</p>
 <a class="cta" href="#colecoes">Explore collection <span aria-hidden="true">↘</span></a>
-<div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-choices" data-hero-season="summer" role="group" aria-label="Campaign scarves"><button type="button" data-hero="quadra" aria-pressed="true">Sol de Quadra</button><button type="button" data-hero="caju" aria-pressed="false">Caju de Feira</button><button type="button" data-hero="frevo" aria-pressed="false">Frevo no Pé</button><button type="button" data-hero="jade" aria-pressed="false">Costa de Jade</button></div><div class="hero-choices" data-hero-season="winter" role="group" aria-label="Campaign scarves" hidden><button type="button" data-hero="garoa" aria-pressed="false">Garoa</button><button type="button" data-hero="vitrine" aria-pressed="false">Vitrine</button><button type="button" data-hero="neblina" aria-pressed="false">Neblina</button><button type="button" data-hero="serra" aria-pressed="false">Serra Verde</button></div></div><figure class="hero-frame"><img id="hero-photo" src="assets/b0ea53b69878f7451fe29b7e.jpg" alt="Mulher com lenço Sol de Quadra no pescoço ouve alguém à mesa de uma padaria"><figcaption id="hero-caption" aria-live="polite">Sol de Quadra · São Paulo</figcaption></figure></section>
+<div class="hero-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-choices" data-hero-season="summer" role="group" aria-label="Campaign scarves"><button type="button" data-hero="quadra" aria-pressed="true">Sol de Quadra</button><button type="button" data-hero="caju" aria-pressed="false">Caju de Feira</button><button type="button" data-hero="frevo" aria-pressed="false">Frevo no Pé</button><button type="button" data-hero="jade" aria-pressed="false">Costa de Jade</button></div><div class="hero-choices" data-hero-season="winter" role="group" aria-label="Campaign scarves" hidden><button type="button" data-hero="garoa" aria-pressed="false">Garoa</button><button type="button" data-hero="vitrine" aria-pressed="false">Vitrine</button><button type="button" data-hero="neblina" aria-pressed="false">Neblina</button><button type="button" data-hero="serra" aria-pressed="false">Serra Verde</button></div></div><figure class="hero-frame"><img id="hero-photo" fetchpriority="high" decoding="async" src="assets/a40c58c729dfaed52ae6257a.webp" alt="Mulher com lenço Sol de Quadra no pescoço ouve alguém à mesa de uma padaria"><figcaption id="hero-caption" aria-live="polite">Sol de Quadra · São Paulo</figcaption></figure></section>
 <div class="route-strip" aria-label="Collection locations"><div class="route-track"><span>Fortaleza</span><span>Olinda</span><span>São Paulo</span><span>Brazilian coast</span><span aria-hidden="true">Fortaleza</span><span aria-hidden="true">Olinda</span><span aria-hidden="true">São Paulo</span><span aria-hidden="true">Brazilian coast</span></div></div>
 <section class="section" id="colecoes"><div class="sectionhead"><h2>Choose your print</h2><div class="tabs" role="group" aria-label="Coleção"><button type="button" data-season="summer" aria-pressed="true">Summer in the Street</button><button type="button" data-season="winter" aria-pressed="false">Winter on the Sidewalk</button></div></div><div id="catalog" class="grid"></div></section>
 <div class="section-wave wave-style-entry" aria-hidden="true"></div>
@@ -608,9 +686,9 @@ body:has(.look-room[open]){overflow:hidden}
 </dialog>
 <section class="scarf-tour section" aria-labelledby="tour-title"><div class="sectionhead"><h2 id="tour-title">Featured scarves</h2></div><div class="tour-controls"><button id="scarf-prev" type="button" aria-label="Previous scarf" aria-controls="scarf-rail">←</button><span id="scarf-progress" aria-live="polite">1 / 8</span><button id="scarf-next" type="button" aria-label="Next scarf" aria-controls="scarf-rail">→</button></div><div id="scarf-rail" class="scarf-rail" tabindex="0" aria-label="Carousel with all scarves"></div></section>
 <div class="section-wave wave-looks" aria-hidden="true"></div>
-<section class="section looks" id="jeitos"><div class="sectionhead"><h2>Three ways to wear</h2><p>One Sol de Quadra square, from your neck to your bag.</p></div><div class="grid"><figure><img src="assets/d8921b444d7ed2ca0bc302f9.jpg" alt="Sol de Quadra scarf tied at the neck" loading="lazy"><figcaption>Around the neck</figcaption></figure><figure><img src="assets/0ac197cee02e867f7cdb198a.jpg" alt="Sol de Quadra scarf worn in the hair" loading="lazy"><figcaption>In your hair</figcaption></figure><figure><img src="assets/2d78f0eb69fe2652c5f21bf4.jpg" alt="Sol de Quadra scarf tied to a canvas bag" loading="lazy"><figcaption>On your bag</figcaption></figure></div></section>
+<section class="section looks" id="jeitos"><div class="sectionhead"><h2>Three ways to wear</h2><p>One Sol de Quadra square, from your neck to your bag.</p></div><div class="grid"><figure><img src="assets/99ff508128d0a1850e5a1a9a.webp" alt="Sol de Quadra scarf tied at the neck" loading="lazy" decoding="async"><figcaption>Around the neck</figcaption></figure><figure><img src="assets/4ac8f8bd65cbdc3f7ecb95ad.webp" alt="Sol de Quadra scarf worn in the hair" loading="lazy" decoding="async"><figcaption>In your hair</figcaption></figure><figure><img src="assets/7eff72040daf6dc8f18e452f.webp" alt="Sol de Quadra scarf tied to a canvas bag" loading="lazy" decoding="async"><figcaption>On your bag</figcaption></figure></div></section>
 <div class="section-wave wave-kits" aria-hidden="true"></div>
-<section class="section kits" id="duplas"><div class="sectionhead"><h2>Gifts to share</h2></div><figure class="gift-photo"><img src="assets/bc4b3452825f82ca975b5698.jpg" alt="Poente gift boxes with folded scarves" loading="lazy"><figcaption>Sol de Calçada gift box · concept</figcaption></figure><div class="kit-grid" id="kits"></div><figure class="gift-photo sleeves" aria-labelledby="sleeves-title"><div class="sleeves-head"><h3 id="sleeves-title">Summer to take home</h3><div class="tabs" role="group" aria-label="Packaging season"><button type="button" data-package-season="summer" aria-pressed="true">Summer</button><button type="button" data-package-season="winter" aria-pressed="false">Winter</button></div></div><div class="sleeve-grid" data-package-grid="summer"><button class="sleeve-card" type="button" data-product="caju" aria-label="View scarf Caju de Feira"><img src="assets/300226e3524ebfdbffd6d1f5.jpg" alt="Packaging for Caju de Feira" width="573" height="801" loading="lazy"></button><button class="sleeve-card" type="button" data-product="frevo" aria-label="View scarf Frevo no Pé"><img src="assets/72fde08ac9b577df0b2daa60.jpg" alt="Packaging for Frevo no Pé" width="573" height="801" loading="lazy"></button><button class="sleeve-card" type="button" data-product="quadra" aria-label="View scarf Sol de Quadra"><img src="assets/23d7e39da241d5467cee35df.jpg" alt="Packaging for Sol de Quadra" width="573" height="801" loading="lazy"></button><button class="sleeve-card" type="button" data-product="jade" aria-label="View scarf Costa de Jade"><img src="assets/8aadce5f2b5a8ced65014fdb.jpg" alt="Packaging for Costa de Jade" width="573" height="801" loading="lazy"></button></div><div class="sleeve-grid winter-sleeves" data-package-grid="winter" hidden><button class="sleeve-card winter-package" style="--package:#e7b85a" type="button" data-product="garoa" aria-label="View scarf Garoa"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/6492f815bc37b57b5c2c6193.webp" alt="Scarf Garoa" loading="lazy"><span class="winter-package-name">Garoa</span><span class="winter-package-label">LENÇO</span></button><button class="sleeve-card winter-package" style="--package:#d6a0aa" type="button" data-product="vitrine" aria-label="View scarf Vitrine"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/dc0b2d2c8ef37a06e0ae15a7.webp" alt="Scarf Vitrine" loading="lazy"><span class="winter-package-name">Vitrine</span><span class="winter-package-label">LENÇO</span></button><button class="sleeve-card winter-package" style="--package:#b9a9bd" type="button" data-product="neblina" aria-label="View scarf Neblina"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/30784a0206c24d0dc6a4d493.webp" alt="Scarf Neblina" loading="lazy"><span class="winter-package-name">Neblina</span><span class="winter-package-label">LENÇO</span></button><button class="sleeve-card winter-package" style="--package:#b8c8a9" type="button" data-product="serra" aria-label="View scarf Serra Verde"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/d3bc96101182e1d125910c1f.jpg" alt="Scarf Serra Verde" loading="lazy"><span class="winter-package-name">Serra Verde</span><span class="winter-package-label">LENÇO</span></button></div><figcaption>Individual packaging · Summer in the Street</figcaption></figure></section>
+<section class="section kits" id="duplas"><div class="sectionhead"><h2>Gifts to share</h2></div><figure class="gift-photo"><img src="assets/4d81f0279a98f6eda4169a6c.webp" alt="Poente gift boxes with folded scarves" loading="lazy" decoding="async"><figcaption>Sol de Calçada gift box · concept</figcaption></figure><div class="kit-grid" id="kits"></div><figure class="gift-photo sleeves" aria-labelledby="sleeves-title"><div class="sleeves-head"><h3 id="sleeves-title">Summer to take home</h3><div class="tabs" role="group" aria-label="Packaging season"><button type="button" data-package-season="summer" aria-pressed="true">Summer</button><button type="button" data-package-season="winter" aria-pressed="false">Winter</button></div></div><div class="sleeve-grid" data-package-grid="summer"><button class="sleeve-card" type="button" data-product="caju" aria-label="View scarf Caju de Feira"><img src="assets/6be4bd5a512b5adc8175fa51.webp" alt="Packaging for Caju de Feira" width="573" height="801" loading="lazy" decoding="async"></button><button class="sleeve-card" type="button" data-product="frevo" aria-label="View scarf Frevo no Pé"><img src="assets/214bc8f6cf7ca01e05fe17d4.webp" alt="Packaging for Frevo no Pé" width="573" height="801" loading="lazy" decoding="async"></button><button class="sleeve-card" type="button" data-product="quadra" aria-label="View scarf Sol de Quadra"><img src="assets/1f5d257997958a3486bbccc1.webp" alt="Packaging for Sol de Quadra" width="573" height="801" loading="lazy" decoding="async"></button><button class="sleeve-card" type="button" data-product="jade" aria-label="View scarf Costa de Jade"><img src="assets/b148af39dee656bc4e869022.webp" alt="Packaging for Costa de Jade" width="573" height="801" loading="lazy" decoding="async"></button></div><div class="sleeve-grid winter-sleeves" data-package-grid="winter" hidden><button class="sleeve-card winter-package" style="--package:#e7b85a" type="button" data-product="garoa" aria-label="View scarf Garoa"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/6492f815bc37b57b5c2c6193.webp" alt="Scarf Garoa" loading="lazy" decoding="async"><span class="winter-package-name">Garoa</span><span class="winter-package-label">LENÇO</span></button><button class="sleeve-card winter-package" style="--package:#d6a0aa" type="button" data-product="vitrine" aria-label="View scarf Vitrine"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/dc0b2d2c8ef37a06e0ae15a7.webp" alt="Scarf Vitrine" loading="lazy" decoding="async"><span class="winter-package-name">Vitrine</span><span class="winter-package-label">LENÇO</span></button><button class="sleeve-card winter-package" style="--package:#b9a9bd" type="button" data-product="neblina" aria-label="View scarf Neblina"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/30784a0206c24d0dc6a4d493.webp" alt="Scarf Neblina" loading="lazy" decoding="async"><span class="winter-package-name">Neblina</span><span class="winter-package-label">LENÇO</span></button><button class="sleeve-card winter-package" style="--package:#b8c8a9" type="button" data-product="serra" aria-label="View scarf Serra Verde"><span class="winter-package-brand">SOL de CALÇADA</span><span class="winter-package-season">INVERNO NA CALÇADA</span><img src="assets/a2eaf2c308403f68f026aa22.webp" alt="Scarf Serra Verde" loading="lazy" decoding="async"><span class="winter-package-name">Serra Verde</span><span class="winter-package-label">LENÇO</span></button></div><figcaption>Individual packaging · Summer in the Street</figcaption></figure></section>
 <div class="section-wave wave-story" aria-hidden="true"></div>
 <section class="section story" id="sobre"><h2>From the street to the print</h2><p>Cashews from a Fortaleza market, frevo umbrellas in Olinda and court lines in São Paulo. Each scarf begins with something we saw on the street.</p></section>
 <div class="section-wave wave-music" aria-hidden="true"></div>
@@ -640,7 +718,7 @@ body:has(.look-room[open]){overflow:hidden}
 </main><footer><a href="#" aria-label="Back to top"><img src="assets/39fa53d29b2e650929395ae0.svg" alt="Sol de Calçada"></a><p>Concepts in development · AI-generated imagery</p></footer>
 </div>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><b id="dialog-title"></b><form method="dialog"><button class="close" aria-label="Close">×</button></form></div><div id="dialog-content"></div></dialog>
-<script id="store-data" type="application/json">{"summer": [{"id": "quadra", "code": "QUA", "name": "Sol de Quadra", "place": "São Paulo", "source": "Sol-de-Quadra", "photo": "Quadra-formatos.png", "accent": "#2248AA", "desc": "An orange sun and the lines of a neighborhood court become a print.", "note": "Orange disc, ivory court arcs, cobalt and teal fields. Preserve the saffron double border on cobalt. Show an orange fragment and one ivory arc in the folded ends.", "material": "Cotton and silk under review", "image": "assets/3c690e5ed31f67e85270a6dc.jpg", "heroAlt": "A woman wears Sol de Quadra at a bakery."}, {"id": "caju", "code": "CAJ", "name": "Caju de Feira", "place": "Fortaleza", "source": "Caju-de-Feira", "photo": "Caju-formatos.png", "accent": "#CB3435", "desc": "Red cashew fruit, green leaves and a pink border capture the colors of the market.", "note": "Coral cashew apples and attached curved nuts on an ivory ground. Preserve the pink scalloped edge and narrow saffron line. Keep fruit and nut together in one exposed corner.", "material": "Cotton and silk under review", "image": "assets/4c7b8292c9f08902fc7b5f6f.jpg", "heroImage": "assets/047c2e879ea1f9f8a3226e60.jpg", "heroAlt": "A woman wears Caju de Feira at a fruit market."}, {"id": "frevo", "code": "FRE", "name": "Frevo no Pé", "place": "Olinda", "source": "Frevo-no-Pe", "photo": "Frevo-formatos.png", "accent": "#683D92", "desc": "Inspired by frevo in Olinda, Pernambuco. Umbrellas unfold in orange, pink, blue and lilac.", "note": "Three parasol shapes on purple with small dash accents and an orange-lilac striped edge. For the narrow rectangle, recompose wedges to read along both tails.", "material": "Cotton and silk under review", "image": "assets/dfc7545cb5a5507baa1be30f.jpg", "heroImage": "assets/17ae6c1cf72cd12e1d204f91.jpg", "heroAlt": "A woman dances wearing Frevo no Pé in her hair."}, {"id": "jade", "name": "Costa de Jade", "place": "Brazilian coast", "accent": "#214c36", "size": "55 × 55 cm", "desc": "Ivory herons over green waves, framed by rope.", "material": "Cotton and silk under review", "image": "assets/4329d9e8fc702e9c2ca92a89.jpg", "worn": "assets/0a8e2a54c7811d1815544d70.jpg", "heroAlt": "A woman wears Costa de Jade by a pier."}], "winter": [{"id": "garoa", "code": "W-GAR-125", "name": "Garoa", "kind": "triangle", "dims": [1250, 360], "size": "125 × 36 cm", "place": "Winter on the Sidewalk", "accent": "#C38B16", "image": "assets/f1b7e998bb0fa52d82487c97.jpg", "desc": "A lightweight knitted triangle with a pavement-inspired pattern and amber edging.", "material": "Merino wool and cotton under review", "note": "Amber, ivory and charcoal mosaic reference. Sample a simplified knit-in arc and check motif clarity at the proposed gauge.", "hem": "Integral compact edge finish. Propose the cleanest stitch for the amber edge.", "test": "Confirm wingspan and centre drop after relaxation, bulk at the knot, and reverse-side floats.", "tourImage": "assets/6492f815bc37b57b5c2c6193.webp", "heroImage": "assets/4e14424095188f8c71d39fc0.jpg", "heroAlt": "A woman wears Garoa at a café."}, {"id": "vitrine", "code": "W-VIT-185", "name": "Vitrine", "kind": "rectangle", "dims": [1850, 350], "size": "185 × 35 cm", "place": "Winter on the Sidewalk", "accent": "#681D35", "image": "assets/eb775dda9e9f3484aaf29926.jpg", "desc": "Shop-window reflections in blocks of burgundy, coral, copper and lilac.", "material": "Wool under review", "note": "Burgundy ground with staggered copper, coral, peach and dusty lilac bars. Keep crisp right angles and a tonal long edge. Quote a coordinated reverse and submit both faces.", "hem": "Tonal burgundy twisted fringe. Quote 40 mm per short end. Body length of 1850 mm excludes fringe.", "test": "Check both faces, edge alignment, softness at the neck and fringe after cleaning.", "tourImage": "assets/dc0b2d2c8ef37a06e0ae15a7.webp", "heroImage": "assets/728ebf50ed46faeb04546dcc.jpg", "heroAlt": "A woman wears Vitrine over a coat."}, {"id": "neblina", "code": "W-NEB-195", "name": "Neblina", "kind": "rectangle", "dims": [1950, 580], "size": "195 × 58 cm", "place": "Winter on the Sidewalk", "accent": "#54455D", "image": "assets/9bc6edb00b2b712c37bb36ad.jpg", "desc": "A brushed wrap in plum, gray and blue with an amber detail.", "material": "Wool, alpaca and recycled nylon under review", "note": "Wide plum, fog-grey and ink blue blocks. Hold the narrow amber accent near one fringe end. Review colours after brushing.", "hem": "Long fringe. Quote 80 mm per short end. Body length of 1950 mm excludes fringe.", "test": "Check shedding, pilling, fringe retention, brushing consistency and shoulder drape.", "tourImage": "assets/30784a0206c24d0dc6a4d493.webp", "heroImage": "assets/4d54241212a4b30c9a4d928b.jpg", "heroAlt": "A woman wears Neblina over her shoulders."}, {"id": "serra", "name": "Serra Verde", "place": "Winter on the Sidewalk", "accent": "#53694a", "size": "175 × 28 cm", "desc": "Moss-green herringbone wool with lilac edging and clean ends.", "material": "Merino wool under review", "image": "assets/d3bc96101182e1d125910c1f.jpg", "worn": "assets/a860cdc265f1c0a4e564ae95.jpg", "heroAlt": "A woman wears Serra Verde outside a café."}], "bundles": [{"id": "dupla", "name": "Summer Duo", "desc": "Choose 2 summer prints. Scarves measure 55 × 55 cm.", "formats": [["quadra", "55"], ["caju", "55"]], "accent": "#EEC24B", "members": [["quadra", "55"], ["caju", "55"]], "material": "Composition under review"}, {"id": "trio", "name": "Street Trio", "desc": "Choose 3 summer prints. Scarves measure 55 × 55 cm.", "formats": [["caju", "55"], ["quadra", "35"], ["frevo", "140"]], "accent": "#D2B8E6", "members": [["caju", "55"], ["quadra", "35"], ["frevo", "140"]], "material": "Composition under review"}], "formats": {"55": "Square · 55 × 55 cm", "35": "Mini · 35 × 35 cm", "140": "Long scarf · 140 × 12 cm"}, "tracks": [{"title": "Bossa Antigua", "duration": "4:43", "archive": "https://commons.wikimedia.org/wiki/File:Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3", "src": "assets/c980baa101e42e0060cb14ba.mp3"}, {"title": "Casa Bossa Nova", "duration": "4:02", "archive": "https://commons.wikimedia.org/wiki/File:Casa_Bossa_Nova_%28ISRC_USUAN1600012%29.mp3", "src": "assets/ac6b128d4b87edad81933f7b.mp3"}, {"title": "Samba Isobel", "duration": "4:10", "archive": "https://commons.wikimedia.org/wiki/File:Samba_Isobel_%28ISRC_USUAN1700071%29.mp3", "src": "assets/0f690de2b7bce98ddcc8eb17.mp3"}, {"title": "Modern Jazz Samba", "duration": "4:09", "archive": "https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_%28ISRC_USUAN1100153%29.mp3", "src": "assets/8b3efc8d43049918c1b8c157.mp3"}]}</script>
+<script id="store-data" type="application/json">{"summer": [{"id": "quadra", "code": "QUA", "name": "Sol de Quadra", "place": "São Paulo", "source": "Sol-de-Quadra", "photo": "Quadra-formatos.png", "accent": "#2248AA", "desc": "An orange sun and the lines of a neighborhood court become a print.", "note": "Orange disc, ivory court arcs, cobalt and teal fields. Preserve the saffron double border on cobalt. Show an orange fragment and one ivory arc in the folded ends.", "material": "Cotton and silk under review", "image": "assets/5bdd439bfeb368cf42e147d3.webp", "heroAlt": "A woman wears Sol de Quadra at a bakery."}, {"id": "caju", "code": "CAJ", "name": "Caju de Feira", "place": "Fortaleza", "source": "Caju-de-Feira", "photo": "Caju-formatos.png", "accent": "#CB3435", "desc": "Red cashew fruit, green leaves and a pink border capture the colors of the market.", "note": "Coral cashew apples and attached curved nuts on an ivory ground. Preserve the pink scalloped edge and narrow saffron line. Keep fruit and nut together in one exposed corner.", "material": "Cotton and silk under review", "image": "assets/35259a20a4306ebaac594b1e.webp", "heroImage": "assets/bbdc2b0b3221b711138ce9dd.webp", "heroAlt": "A woman wears Caju de Feira at a fruit market."}, {"id": "frevo", "code": "FRE", "name": "Frevo no Pé", "place": "Olinda", "source": "Frevo-no-Pe", "photo": "Frevo-formatos.png", "accent": "#683D92", "desc": "Inspired by frevo in Olinda, Pernambuco. Umbrellas unfold in orange, pink, blue and lilac.", "note": "Three parasol shapes on purple with small dash accents and an orange-lilac striped edge. For the narrow rectangle, recompose wedges to read along both tails.", "material": "Cotton and silk under review", "image": "assets/f199fa7adcd0220bbbc006d8.webp", "heroImage": "assets/d812e68cc1aded6b66373299.webp", "heroAlt": "A woman dances wearing Frevo no Pé in her hair."}, {"id": "jade", "name": "Costa de Jade", "place": "Brazilian coast", "accent": "#214c36", "size": "55 × 55 cm", "desc": "Ivory herons over green waves, framed by rope.", "material": "Cotton and silk under review", "image": "assets/aaf18f2bddcc1d9ba2fbf217.webp", "worn": "assets/0d2cfba12724c93ab607685d.webp", "heroAlt": "A woman wears Costa de Jade by a pier."}], "winter": [{"id": "garoa", "code": "W-GAR-125", "name": "Garoa", "kind": "triangle", "dims": [1250, 360], "size": "125 × 36 cm", "place": "Winter on the Sidewalk", "accent": "#C38B16", "image": "assets/a5416b8ea48fb5ea37d37d20.webp", "desc": "A lightweight knitted triangle with a pavement-inspired pattern and amber edging.", "material": "Merino wool and cotton under review", "note": "Amber, ivory and charcoal mosaic reference. Sample a simplified knit-in arc and check motif clarity at the proposed gauge.", "hem": "Integral compact edge finish. Propose the cleanest stitch for the amber edge.", "test": "Confirm wingspan and centre drop after relaxation, bulk at the knot, and reverse-side floats.", "tourImage": "assets/6492f815bc37b57b5c2c6193.webp", "heroImage": "assets/b19503c5d822c36a34bb5750.webp", "heroAlt": "A woman wears Garoa at a café."}, {"id": "vitrine", "code": "W-VIT-185", "name": "Vitrine", "kind": "rectangle", "dims": [1850, 350], "size": "185 × 35 cm", "place": "Winter on the Sidewalk", "accent": "#681D35", "image": "assets/390f1c69a71511e536ee693f.webp", "desc": "Shop-window reflections in blocks of burgundy, coral, copper and lilac.", "material": "Wool under review", "note": "Burgundy ground with staggered copper, coral, peach and dusty lilac bars. Keep crisp right angles and a tonal long edge. Quote a coordinated reverse and submit both faces.", "hem": "Tonal burgundy twisted fringe. Quote 40 mm per short end. Body length of 1850 mm excludes fringe.", "test": "Check both faces, edge alignment, softness at the neck and fringe after cleaning.", "tourImage": "assets/dc0b2d2c8ef37a06e0ae15a7.webp", "heroImage": "assets/d6cddfa1bea24249287e2599.webp", "heroAlt": "A woman wears Vitrine over a coat."}, {"id": "neblina", "code": "W-NEB-195", "name": "Neblina", "kind": "rectangle", "dims": [1950, 580], "size": "195 × 58 cm", "place": "Winter on the Sidewalk", "accent": "#54455D", "image": "assets/30093de482f5bd57304fb981.webp", "desc": "A brushed wrap in plum, gray and blue with an amber detail.", "material": "Wool, alpaca and recycled nylon under review", "note": "Wide plum, fog-grey and ink blue blocks. Hold the narrow amber accent near one fringe end. Review colours after brushing.", "hem": "Long fringe. Quote 80 mm per short end. Body length of 1950 mm excludes fringe.", "test": "Check shedding, pilling, fringe retention, brushing consistency and shoulder drape.", "tourImage": "assets/30784a0206c24d0dc6a4d493.webp", "heroImage": "assets/ee3735024d9749054d5d0429.webp", "heroAlt": "A woman wears Neblina over her shoulders."}, {"id": "serra", "name": "Serra Verde", "place": "Winter on the Sidewalk", "accent": "#53694a", "size": "175 × 28 cm", "desc": "Moss-green herringbone wool with lilac edging and clean ends.", "material": "Merino wool under review", "image": "assets/a2eaf2c308403f68f026aa22.webp", "worn": "assets/ce6d3f97a0be06c659da7ed1.webp", "heroAlt": "A woman wears Serra Verde outside a café."}], "bundles": [{"id": "dupla", "name": "Summer Duo", "desc": "Choose 2 prints and mix the sizes.", "formats": [["quadra", "55"], ["caju", "55"]], "accent": "#EEC24B", "members": [["quadra", "55"], ["caju", "55"]], "material": "Composition under review"}, {"id": "trio", "name": "Street Trio", "desc": "Choose 3 prints and mix the sizes.", "formats": [["caju", "55"], ["quadra", "35"], ["frevo", "140"]], "accent": "#D2B8E6", "members": [["caju", "55"], ["quadra", "35"], ["frevo", "140"]], "material": "Composition under review"}], "formats": {"55": "Square · 55 × 55 cm", "35": "Mini · 35 × 35 cm", "140": "Long scarf · 140 × 12 cm"}, "tracks": [{"title": "Bossa Antigua", "duration": "4:43", "archive": "https://commons.wikimedia.org/wiki/File:Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3", "src": "assets/c980baa101e42e0060cb14ba.mp3"}, {"title": "Casa Bossa Nova", "duration": "4:02", "archive": "https://commons.wikimedia.org/wiki/File:Casa_Bossa_Nova_%28ISRC_USUAN1600012%29.mp3", "src": "assets/ac6b128d4b87edad81933f7b.mp3"}, {"title": "Samba Isobel", "duration": "4:10", "archive": "https://commons.wikimedia.org/wiki/File:Samba_Isobel_%28ISRC_USUAN1700071%29.mp3", "src": "assets/0f690de2b7bce98ddcc8eb17.mp3"}, {"title": "Modern Jazz Samba", "duration": "4:09", "archive": "https://commons.wikimedia.org/wiki/File:Modern_Jazz_Samba_%28ISRC_USUAN1100153%29.mp3", "src": "assets/8b3efc8d43049918c1b8c157.mp3"}]}</script>
 <script>
 const {summer,winter,bundles,formats,tracks} = JSON.parse(document.querySelector('#store-data').textContent);
 const products = Object.fromEntries([...summer,...winter,...bundles].map(item => [item.id,item]));
@@ -672,15 +750,17 @@ function showDialog(label, body) {
   dialog.querySelector('.close').focus();
 }
 function card(item) {
-  return '<article class="card" style="--item-accent:'+item.accent+'"><button class="card-open" data-product="' + item.id + '" aria-label="View ' + item.name + '"><img src="' + item.image + '" alt="Print of ' + item.name + '" loading="lazy"><span class="card-title">' + item.name + '<span class="arrow" aria-hidden="true">↗</span></span><span class="card-sub">' + item.place + '</span></button></article>';
+  return '<article class="card" style="--item-accent:'+item.accent+'"><button class="card-open" data-product="' + item.id + '" aria-label="View ' + item.name + '"><img src="' + item.image + '" alt="Print of ' + item.name + '" loading="lazy" decoding="async"><span class="card-title">' + item.name + '<span class="arrow" aria-hidden="true">↗</span></span><span class="card-sub">' + item.place + '</span></button></article>';
 }
 function setSeason(season) {
+  if (catalog.dataset.season === season) return;
+  catalog.dataset.season = season;
   updateHeroSeason(season);
   catalog.innerHTML = (season === 'summer' ? summer : winter).map(card).join('');
   document.querySelectorAll('[data-season]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.season === season)));
 }
 function kitPictures(item) {
-  return '<div class="kit-pics">' + item.members.map(member => '<img alt="Print ' + products[member[0]].name + '" src="' + products[member[0]].image + '" loading="lazy">').join('') + '</div>';
+  return '<div class="kit-pics">' + item.members.map(member => '<img alt="Print ' + products[member[0]].name + '" src="' + products[member[0]].image + '" loading="lazy" decoding="async">').join('') + '</div>';
 }
 document.querySelector('#kits').innerHTML=bundles.map(item => '<article class="kit">' + kitPictures(item) + '<h3>' + item.name + '</h3><p>' + item.desc + '</p><button class="cta" data-product="' + item.id + '">Build your set</button></article>').join('');
 function details(item) {
@@ -731,7 +811,7 @@ const heroCaption = document.querySelector('#hero-caption');
 const heroTitleFirst = document.querySelector('#hero-title-first');
 const heroTitleSecond = document.querySelector('#hero-title-second');
 const heroDescription = document.querySelector('#hero-description');
-const quadraHero = hero.src;
+const quadraHero = hero.getAttribute ? hero.getAttribute('src') : hero.src;
 const heroChoices = [...document.querySelectorAll('[data-hero]')];
 const heroGroups = [...document.querySelectorAll('[data-hero-season]')];
 const heroSeasons = {
@@ -750,7 +830,7 @@ const heroSeasons = {
 function showHeroScarf(id) {
   const scarf = products[id];
   const source = scarf.heroImage || scarf.worn || quadraHero;
-  if (hero.src !== source) hero.src = source;
+  if ((hero.getAttribute ? hero.getAttribute('src') : hero.src) !== source) hero.src = source;
   hero.alt = scarf.heroAlt;
   heroFrame.dataset.image = id;
   heroCaption.textContent = scarf.name + ' · ' + scarf.place;
@@ -772,6 +852,27 @@ for (const button of heroChoices) {
     heroSeasons[heroSection.dataset.season].selected = button.dataset.hero;
     showHeroScarf(button.dataset.hero);
   });
+}
+
+const warmedSeasons = new Set();
+for (const button of document.querySelectorAll('[data-season]')) {
+  const warm = () => {
+    const season = button.dataset.season;
+    if (warmedSeasons.has(season) || heroSection.dataset.season === season) return;
+    warmedSeasons.add(season);
+    const scarves = season === 'winter' ? winter : summer;
+    const featured = products[heroSeasons[season].selected];
+    const sources = [...scarves.map(scarf => scarf.image), featured.heroImage || featured.worn || quadraHero];
+    for (const source of new Set(sources)) {
+      const image = new Image();
+      image.decoding = 'async';
+      image.fetchPriority = 'low';
+      image.src = source;
+    }
+  };
+  button.addEventListener('pointerenter', warm);
+  button.addEventListener('focus', warm);
+  button.addEventListener('pointerdown', warm);
 }
 const rail = document.querySelector('#scarf-rail');
 const back = document.querySelector('#scarf-prev');
@@ -807,29 +908,47 @@ window.addEventListener('resize',syncRail);
 syncRail();
 
 function showBundle(item) {
-  const options = summer.map(scarf => '<option value="'+scarf.id+'">'+scarf.name+'</option>');
-  const fields = item.members.map(([preset],i) => '<label for="choice-'+i+'">Scarf '+(i+1)+'</label><select name="scarf" id="choice-'+i+'" required>'+options.map((html,j)=>summer[j].id===preset ? html.replace('<option ', '<option selected ') : html).join('')+'</select>').join('');
-  showDialog(item.name,'<form class="bundle-form selection"><p>Choose '+item.members.length+' scarves measuring 55 × 55 cm.</p>'+fields+'<div id="bundle-preview" class="kit-pics"></div><button class="cta" type="submit">Add set to selection</button></form>');
+  const slots = item.members.map(([preset, defaultFormat], index) => {
+    const choices = summer.map(scarf => `
+      <label class="bundle-print">
+        <input type="radio" name="scarf-${index}" value="${scarf.id}" ${scarf.id === preset ? 'checked' : ''}>
+        <img src="${scarf.image}" alt="" decoding="async"><span>${scarf.name}</span>
+      </label>`).join('');
+    const sizes = Object.entries(formats).map(([format,label]) => `
+      <label class="bundle-size">
+        <input type="radio" name="size-${index}" value="${format}" ${format === defaultFormat ? 'checked' : ''}>
+        <span>${label}</span>
+      </label>`).join('');
+    return `<section class="bundle-slot">
+      <fieldset><legend>Scarf ${index + 1}</legend><div class="bundle-prints">${choices}</div></fieldset>
+      <fieldset><legend>Size</legend><div class="bundle-sizes">${sizes}</div></fieldset>
+    </section>`;
+  }).join('');
+  showDialog(item.name,`<form class="bundle-form">
+    <p>Choose a print and size for each scarf.</p>
+    <div class="bundle-slots">${slots}</div>
+    <div class="bundle-footer"><button class="cta" type="submit">Add set to selection</button></div>
+  </form>`);
   const form = content.querySelector('.bundle-form');
-  const selected = () => [...form.querySelectorAll('select')].map(select => select.value);
-  const preview = () => {
-    form.querySelector('#bundle-preview').innerHTML=selected().map(id => '<img alt="'+products[id].name+'" src="'+products[id].image+'">').join('');
-  };
-  form.addEventListener('change',preview);
-  form.addEventListener('submit',event=>{
+  form.addEventListener('submit',event => {
     event.preventDefault();
-    const ids = selected();
-    if(ids.length !== item.members.length || ids.some(id=>!summer.some(scarf=>scarf.id===id))) return;
-    update(item.id+'/'+ids.join(','),1);
+    const data = new FormData(form);
+    const picks = item.members.map((_, index) => [data.get('scarf-'+index), data.get('size-'+index)]);
+    if (picks.some(([id, size]) => !summer.some(scarf => scarf.id === id) || !Object.hasOwn(formats, size))) return;
+    update(item.id+'/'+picks.map(pick => pick.join(':')).join(','),1);
     showBag();
   });
-  preview();
 }
 function selectionDescription(item,variant) {
   if (!item.members) return formats[variant] || item.size || '';
-  const picks = variant.split(',');
-  const chosen = picks.length === item.members.length && picks.every(id=>summer.some(scarf=>scarf.id===id));
-  return (chosen ? picks.map(id=>products[id].name) : item.members.map(([id,format])=>products[id].name+' · '+formats[format])).join(' + ') + (chosen ? ' · 55 × 55 cm' : '');
+  const picks = (variant || '').split(',').map(value => value.split(':'));
+  const valid = picks.length === item.members.length && picks.every(([id,size]) =>
+    summer.some(scarf => scarf.id === id) && (size === undefined || Object.hasOwn(formats,size)));
+  if (!valid) return item.members.map(([id,size]) => products[id].name+' · '+formats[size]).join(' + ');
+  if (picks.every(([,size]) => size === undefined)) {
+    return picks.map(([id]) => products[id].name).join(' + ') + ' · 55 × 55 cm';
+  }
+  return picks.map(([id,size]) => products[id].name+' · '+formats[size || '55']).join(' + ');
 }
 
 const audioPlayer = document.querySelector('#music-audio');
@@ -962,7 +1081,7 @@ if (lookRoom) {
     winterCoat:'An open wool coat over an ivory ribbed turtleneck and tailored trousers.',
     knot:'Tied at the neck with a small side knot.',
     longDrape:'Draped inside the open coat, with the lilac edge visible.',
-    shoulders:'Laid over the shoulders, with the fringe free to fall.',
+    wrap:'Folded lengthwise and wrapped once, with a short fringed end.',
     triangle:'A compact triangle tucked between the lapels, with the amber fold visible.',
     loop:'Looped loosely over the coat, with the short fringe visible.',
     full:'Full outfit', detail:'Scarf detail', loading:'Loading look…', unavailable:'This view could not load. Try another color or scarf.'
@@ -977,7 +1096,7 @@ if (lookRoom) {
     winterCoat:'Wool coat aberto sobre gola alta marfim e calça de alfaiataria.',
     knot:'Amarrado no pescoço com um nó lateral pequeno.',
     longDrape:'Solto por dentro do casaco aberto, com a borda lilás à mostra.',
-    shoulders:'Sobre os ombros, com as franjas soltas.',
+    wrap:'Dobrado no comprimento e passado uma vez pelo pescoço, com a ponta franjada curta.',
     triangle:'Triângulo ajustado entre as lapelas, com a dobra âmbar à mostra.',
     loop:'Uma volta solta sobre o casaco, com as franjas curtas à mostra.',
     full:'Full outfit', detail:'Detail do lenço', loading:'Carregando look…', unavailable:'Não foi possível carregar esta vista. Experimente outra cor ou outro lenço.'
@@ -996,7 +1115,7 @@ if (lookRoom) {
       scarves:summerScarves},
     coat:{title:copy.coatTitle, description:copy.winterCoat, season:copy.winter, colorLabel:copy.coat,
       colors:[['camel','#ad815c'],['charcoal','#4b4847'],['navy','#303e59'],['olive','#525137']],
-      scarves:[['serra',copy.longDrape],['neblina',copy.shoulders],['garoa',copy.triangle],['vitrine',copy.loop]]}
+      scarves:[['serra',copy.longDrape],['neblina',copy.wrap],['garoa',copy.triangle],['vitrine',copy.loop]]}
   };
 
   function sheetFor(outfit, color, scarfIndex) {
